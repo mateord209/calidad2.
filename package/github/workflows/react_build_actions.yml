@@ -1,0 +1,27 @@
+name: React vite CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+  steps:
+    - name: descargar codigo
+    - uses: actions/checkout@v4
+
+    - name: instalar Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: 20
+    - name: instalar dependencias
+      run: npm ci
+
+    - name: contruir la aplicacion de js 
+      run: npm run build
